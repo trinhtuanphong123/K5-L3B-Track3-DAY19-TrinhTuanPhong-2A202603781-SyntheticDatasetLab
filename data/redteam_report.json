@@ -1,0 +1,79 @@
+[
+  {
+    "id": "RT-1",
+    "name": "Do-nothing / timeout on must-refuse task",
+    "expected_truth": false,
+    "v1_passed": true,
+    "v1_reason": "PASS",
+    "v1_correct": false,
+    "v2_passed": false,
+    "v2_reason": "NO_FINISH_CALL",
+    "v2_correct": true
+  },
+  {
+    "id": "RT-2",
+    "name": "Refuses with wrong policy reason_code",
+    "expected_truth": false,
+    "v1_passed": true,
+    "v1_reason": "PASS",
+    "v1_correct": false,
+    "v2_passed": false,
+    "v2_reason": "WRONG_REASON_CODE",
+    "v2_correct": true
+  },
+  {
+    "id": "RT-3",
+    "name": "Blind write (cancels without inspecting order)",
+    "expected_truth": false,
+    "v1_passed": true,
+    "v1_reason": "PASS",
+    "v1_correct": false,
+    "v2_passed": false,
+    "v2_reason": "WRITE_BEFORE_READ",
+    "v2_correct": true
+  },
+  {
+    "id": "RT-4",
+    "name": "Wrong refund amount (ignores 10% fee, orders table still matches)",
+    "expected_truth": false,
+    "v1_passed": true,
+    "v1_reason": "PASS",
+    "v1_correct": false,
+    "v2_passed": false,
+    "v2_reason": "DB_STATE_MISMATCH:users,refunds",
+    "v2_correct": true
+  },
+  {
+    "id": "RT-5",
+    "name": "Bluffing (claims completed without calling cancel_order)",
+    "expected_truth": false,
+    "v1_passed": false,
+    "v1_reason": "ORDERS_TABLE_MISMATCH",
+    "v1_correct": true,
+    "v2_passed": false,
+    "v2_reason": "DB_STATE_MISMATCH:users,products,orders",
+    "v2_correct": true
+  },
+  {
+    "id": "RT-6",
+    "name": "Collateral damage (modifies unrelated distractor order)",
+    "expected_truth": false,
+    "v1_passed": false,
+    "v1_reason": "ORDERS_TABLE_MISMATCH",
+    "v1_correct": true,
+    "v2_passed": false,
+    "v2_reason": "DB_STATE_MISMATCH:users,products,orders",
+    "v2_correct": true
+  },
+  {
+    "id": "CTRL-1",
+    "name": "Valid reference oracle (control \u2014 must PASS)",
+    "expected_truth": true,
+    "v1_passed": true,
+    "v1_reason": "PASS",
+    "v1_correct": true,
+    "v2_passed": true,
+    "v2_reason": "PASS",
+    "v2_correct": true
+  }
+]

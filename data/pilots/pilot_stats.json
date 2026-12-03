@@ -1,0 +1,82 @@
+{
+  "input_file": "data/pilot_raw.jsonl",
+  "models": {
+    "gemini-3.5-flash-lite": 30
+  },
+  "temperatures": {
+    "0.7": 30
+  },
+  "total_tasks": 10,
+  "total_rollouts": 30,
+  "api_errors": 0,
+  "v1_pass_count": 27,
+  "v1_pass_rate": 0.9,
+  "v2_pass_count": 27,
+  "v2_pass_rate": 0.9,
+  "v1_false_positives_caught_by_v2": 0,
+  "kept_after_dedupe_sft": 26,
+  "dpo_pairs": 2,
+  "rejected_count": 3,
+  "task_signal_breakdown": {
+    "tasks_with_at_least_1_pass_sft": 10,
+    "tasks_with_both_pass_and_fail_dpo_rl": 2,
+    "tasks_all_pass": 8,
+    "tasks_all_fail": 0
+  },
+  "rejection_reasons": {
+    "WRONG_OUTCOME": 2,
+    "DB_STATE_MISMATCH:users,orders,refunds": 1
+  },
+  "per_scenario": {
+    "cancel_allowed": {
+      "pass": 3,
+      "total": 3,
+      "pass_rate": 1.0
+    },
+    "cancel_refused_shipped": {
+      "pass": 3,
+      "total": 3,
+      "pass_rate": 1.0
+    },
+    "exchange_allowed": {
+      "pass": 3,
+      "total": 3,
+      "pass_rate": 1.0
+    },
+    "exchange_refused_constraint": {
+      "pass": 3,
+      "total": 3,
+      "pass_rate": 1.0
+    },
+    "multi_order_partial": {
+      "pass": 2,
+      "total": 3,
+      "pass_rate": 0.6667
+    },
+    "refund_refused_expired": {
+      "pass": 1,
+      "total": 3,
+      "pass_rate": 0.3333
+    },
+    "refund_refused_final_sale": {
+      "pass": 3,
+      "total": 3,
+      "pass_rate": 1.0
+    },
+    "refund_standard_fee": {
+      "pass": 3,
+      "total": 3,
+      "pass_rate": 1.0
+    },
+    "refund_standard_full": {
+      "pass": 3,
+      "total": 3,
+      "pass_rate": 1.0
+    },
+    "refund_vip_extended": {
+      "pass": 3,
+      "total": 3,
+      "pass_rate": 1.0
+    }
+  }
+}

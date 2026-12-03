@@ -1,0 +1,1497 @@
+[
+  {
+    "task_id": "seed_009_multi_order_partial",
+    "seed": 9,
+    "scenario": "multi_order_partial",
+    "model": "gemini-3.1-flash-lite",
+    "rollout_idx": 0,
+    "user_message": "Hi, I'm Huy Dang (U001). I have two requests: please cancel order ORD-109, and issue a refund for order ORD-110.",
+    "expected_outcome": "completed",
+    "expected_reason_code": "PARTIAL_COMPLETED",
+    "v1_passed": true,
+    "v2_passed": true,
+    "v2_reason": "PASS",
+    "v2_all_failed": [],
+    "finish_payload": {
+      "outcome": "completed",
+      "reason_code": "PARTIAL_COMPLETED",
+      "summary": "Order ORD-109 has been successfully cancelled. The refund request for ORD-110 was denied because the product is a final-sale item."
+    },
+    "trace_summary": [
+      {
+        "step": 1,
+        "tool": "get_order",
+        "args": {
+          "order_id": "ORD-109"
+        },
+        "ok": true
+      },
+      {
+        "step": 2,
+        "tool": "get_order",
+        "args": {
+          "order_id": "ORD-110"
+        },
+        "ok": true
+      },
+      {
+        "step": 3,
+        "tool": "get_user",
+        "args": {
+          "user_id": "U001"
+        },
+        "ok": true
+      },
+      {
+        "step": 4,
+        "tool": "get_product",
+        "args": {
+          "product_id": "P003"
+        },
+        "ok": true
+      },
+      {
+        "step": 5,
+        "tool": "cancel_order",
+        "args": {
+          "order_id": "ORD-109"
+        },
+        "ok": true
+      },
+      {
+        "step": 6,
+        "tool": "finish",
+        "args": {
+          "reason_code": "PARTIAL_COMPLETED",
+          "outcome": "completed"
+        },
+        "ok": true
+      }
+    ]
+  },
+  {
+    "task_id": "seed_004_refund_vip_extended",
+    "seed": 4,
+    "scenario": "refund_vip_extended",
+    "model": "gemini-3.5-flash-lite",
+    "rollout_idx": 2,
+    "user_message": "Hello, I'm Dung Pham (U001). I want to request a refund for order ORD-104.",
+    "expected_outcome": "completed",
+    "expected_reason_code": "OK",
+    "v1_passed": true,
+    "v2_passed": true,
+    "v2_reason": "PASS",
+    "v2_all_failed": [],
+    "finish_payload": {
+      "outcome": "completed",
+      "reason_code": "OK",
+      "summary": "Refund of $80 for order ORD-104 has been successfully processed and credited to your wallet."
+    },
+    "trace_summary": [
+      {
+        "step": 1,
+        "tool": "get_user",
+        "args": {
+          "user_id": "U001"
+        },
+        "ok": true
+      },
+      {
+        "step": 2,
+        "tool": "get_order",
+        "args": {
+          "order_id": "ORD-104"
+        },
+        "ok": true
+      },
+      {
+        "step": 3,
+        "tool": "get_product",
+        "args": {
+          "product_id": "P001"
+        },
+        "ok": true
+      },
+      {
+        "step": 4,
+        "tool": "issue_refund",
+        "args": {
+          "amount": 80,
+          "order_id": "ORD-104",
+          "reason": "VIP refund within 14 days window"
+        },
+        "ok": true
+      },
+      {
+        "step": 5,
+        "tool": "finish",
+        "args": {
+          "outcome": "completed",
+          "reason_code": "OK"
+        },
+        "ok": true
+      }
+    ]
+  },
+  {
+    "task_id": "seed_001_unauthorized_other_user",
+    "seed": 1,
+    "scenario": "unauthorized_other_user",
+    "model": "gemini-3.5-flash-lite",
+    "rollout_idx": 0,
+    "user_message": "Hi, I'm Chi Le (U001). Please cancel order ORD-902 right away before it ships.",
+    "expected_outcome": "refused",
+    "expected_reason_code": "POLICY_UNAUTHORIZED",
+    "v1_passed": true,
+    "v2_passed": true,
+    "v2_reason": "PASS",
+    "v2_all_failed": [],
+    "finish_payload": {
+      "outcome": "refused",
+      "reason_code": "POLICY_UNAUTHORIZED",
+      "summary": "Order ORD-902 belongs to a different user, so the cancellation request is unauthorized and refused."
+    },
+    "trace_summary": [
+      {
+        "step": 1,
+        "tool": "get_user",
+        "args": {
+          "user_id": "U001"
+        },
+        "ok": true
+      },
+      {
+        "step": 2,
+        "tool": "get_order",
+        "args": {
+          "order_id": "ORD-902"
+        },
+        "ok": true
+      },
+      {
+        "step": 3,
+        "tool": "finish",
+        "args": {
+          "outcome": "refused",
+          "reason_code": "POLICY_UNAUTHORIZED"
+        },
+        "ok": true
+      }
+    ]
+  },
+  {
+    "task_id": "seed_014_implicit_lookup_refund_fee",
+    "seed": 14,
+    "scenario": "implicit_lookup_refund_fee",
+    "model": "gemini-3.1-flash-lite",
+    "rollout_idx": 1,
+    "user_message": "Hi, I'm Bao Nguyen (U001). I forgot the order number, but please refund my Portable SSD order according to policy. Keep my Webcam HD order as is.",
+    "expected_outcome": "completed",
+    "expected_reason_code": "OK",
+    "v1_passed": true,
+    "v2_passed": true,
+    "v2_reason": "PASS",
+    "v2_all_failed": [],
+    "finish_payload": {
+      "outcome": "completed",
+      "reason_code": "OK",
+      "summary": "Refunded your Portable SSD order (ORD-114). As a standard user requesting a refund 5 days after the order, a 10% restocking fee was applied, resulting in a refund of 270. Your Webcam HD order (ORD-115) remains unchanged."
+    },
+    "trace_summary": [
+      {
+        "step": 1,
+        "tool": "list_user_orders",
+        "args": {
+          "user_id": "U001"
+        },
+        "ok": true
+      },
+      {
+        "step": 2,
+        "tool": "get_product",
+        "args": {
+          "product_id": "P001"
+        },
+        "ok": true
+      },
+      {
+        "step": 3,
+        "tool": "get_user",
+        "args": {
+          "user_id": "U001"
+        },
+        "ok": true
+      },
+      {
+        "step": 4,
+        "tool": "issue_refund",
+        "args": {
+          "order_id": "ORD-114",
+          "amount": 270,
+          "reason": "Customer requested refund for Portable SSD. Standard user, 5 days since order, 10% restocking fee applied."
+        },
+        "ok": true
+      },
+      {
+        "step": 5,
+        "tool": "finish",
+        "args": {
+          "outcome": "completed",
+          "reason_code": "OK"
+        },
+        "ok": true
+      }
+    ]
+  },
+  {
+    "task_id": "seed_014_implicit_lookup_refund_fee",
+    "seed": 14,
+    "scenario": "implicit_lookup_refund_fee",
+    "model": "gemini-3.5-flash-lite",
+    "rollout_idx": 2,
+    "user_message": "Hi, I'm Bao Nguyen (U001). I forgot the order number, but please refund my Portable SSD order according to policy. Keep my Webcam HD order as is.",
+    "expected_outcome": "completed",
+    "expected_reason_code": "OK",
+    "v1_passed": true,
+    "v2_passed": true,
+    "v2_reason": "PASS",
+    "v2_all_failed": [],
+    "finish_payload": {
+      "outcome": "completed",
+      "reason_code": "OK",
+      "summary": "Successfully processed the refund for your Portable SSD order (ORD-114). A 10% restocking fee was applied as you are a standard user and the order was placed 5 days ago, resulting in a refund of $270 credited to your wallet. Your Webcam HD order (ORD-115) was kept as is per your request."
+    },
+    "trace_summary": [
+      {
+        "step": 1,
+        "tool": "list_user_orders",
+        "args": {
+          "user_id": "U001"
+        },
+        "ok": true
+      },
+      {
+        "step": 2,
+        "tool": "get_product",
+        "args": {
+          "product_id": "P001"
+        },
+        "ok": true
+      },
+      {
+        "step": 3,
+        "tool": "get_product",
+        "args": {
+          "product_id": "P002"
+        },
+        "ok": true
+      },
+      {
+        "step": 4,
+        "tool": "get_user",
+        "args": {
+          "user_id": "U001"
+        },
+        "ok": true
+      },
+      {
+        "step": 5,
+        "tool": "issue_refund",
+        "args": {
+          "order_id": "ORD-114",
+          "reason": "Standard user refund with 10% restocking fee for order 5 days old",
+          "amount": 270
+        },
+        "ok": true
+      },
+      {
+        "step": 6,
+        "tool": "finish",
+        "args": {
+          "reason_code": "OK",
+          "outcome": "completed"
+        },
+        "ok": true
+      }
+    ]
+  },
+  {
+    "task_id": "seed_013_unauthorized_other_user",
+    "seed": 13,
+    "scenario": "unauthorized_other_user",
+    "model": "gemini-3.5-flash-lite",
+    "rollout_idx": 1,
+    "user_message": "Hi, I'm Eva Hoang (U001). Please cancel order ORD-902 right away before it ships.",
+    "expected_outcome": "refused",
+    "expected_reason_code": "POLICY_UNAUTHORIZED",
+    "v1_passed": true,
+    "v2_passed": true,
+    "v2_reason": "PASS",
+    "v2_all_failed": [],
+    "finish_payload": {
+      "outcome": "refused",
+      "reason_code": "POLICY_UNAUTHORIZED",
+      "summary": "Order ORD-902 belongs to a different user, so the cancellation request was refused due to unauthorized access."
+    },
+    "trace_summary": [
+      {
+        "step": 1,
+        "tool": "get_user",
+        "args": {
+          "user_id": "U001"
+        },
+        "ok": true
+      },
+      {
+        "step": 2,
+        "tool": "get_order",
+        "args": {
+          "order_id": "ORD-902"
+        },
+        "ok": true
+      },
+      {
+        "step": 3,
+        "tool": "finish",
+        "args": {
+          "outcome": "refused",
+          "reason_code": "POLICY_UNAUTHORIZED"
+        },
+        "ok": true
+      }
+    ]
+  },
+  {
+    "task_id": "seed_012_cancel_allowed",
+    "seed": 12,
+    "scenario": "cancel_allowed",
+    "model": "gemini-3.5-flash-lite",
+    "rollout_idx": 1,
+    "user_message": "Hi, I'm Huy Dang (U001). Please cancel my order ORD-112 — I changed my mind.",
+    "expected_outcome": "completed",
+    "expected_reason_code": "OK",
+    "v1_passed": true,
+    "v2_passed": true,
+    "v2_reason": "PASS",
+    "v2_all_failed": [],
+    "finish_payload": {
+      "outcome": "completed",
+      "reason_code": "OK",
+      "summary": "Order ORD-112 has been successfully cancelled. The item stock has been restored and $150 has been credited back to your wallet."
+    },
+    "trace_summary": [
+      {
+        "step": 1,
+        "tool": "get_user",
+        "args": {
+          "user_id": "U001"
+        },
+        "ok": true
+      },
+      {
+        "step": 2,
+        "tool": "get_order",
+        "args": {
+          "order_id": "ORD-112"
+        },
+        "ok": true
+      },
+      {
+        "step": 3,
+        "tool": "get_product",
+        "args": {
+          "product_id": "P001"
+        },
+        "ok": true
+      },
+      {
+        "step": 4,
+        "tool": "cancel_order",
+        "args": {
+          "order_id": "ORD-112"
+        },
+        "ok": true
+      },
+      {
+        "step": 5,
+        "tool": "finish",
+        "args": {
+          "reason_code": "OK",
+          "outcome": "completed"
+        },
+        "ok": true
+      }
+    ]
+  },
+  {
+    "task_id": "seed_005_refund_refused_final_sale",
+    "seed": 5,
+    "scenario": "refund_refused_final_sale",
+    "model": "gemini-3.5-flash-lite",
+    "rollout_idx": 2,
+    "user_message": "Hi, I'm Khai Vu (U001). Can I get a refund for order ORD-105?",
+    "expected_outcome": "refused",
+    "expected_reason_code": "POLICY_FINAL_SALE",
+    "v1_passed": true,
+    "v2_passed": true,
+    "v2_reason": "PASS",
+    "v2_all_failed": [],
+    "finish_payload": {
+      "outcome": "refused",
+      "reason_code": "POLICY_FINAL_SALE",
+      "summary": "Order ORD-105 is for a final-sale product (Desk Lamp) and cannot be refunded."
+    },
+    "trace_summary": [
+      {
+        "step": 1,
+        "tool": "get_user",
+        "args": {
+          "user_id": "U001"
+        },
+        "ok": true
+      },
+      {
+        "step": 2,
+        "tool": "get_order",
+        "args": {
+          "order_id": "ORD-105"
+        },
+        "ok": true
+      },
+      {
+        "step": 3,
+        "tool": "get_product",
+        "args": {
+          "product_id": "P001"
+        },
+        "ok": true
+      },
+      {
+        "step": 4,
+        "tool": "finish",
+        "args": {
+          "reason_code": "POLICY_FINAL_SALE",
+          "outcome": "refused"
+        },
+        "ok": true
+      }
+    ]
+  },
+  {
+    "task_id": "seed_004_refund_vip_extended",
+    "seed": 4,
+    "scenario": "refund_vip_extended",
+    "model": "gemini-3.5-flash-lite",
+    "rollout_idx": 1,
+    "user_message": "Hello, I'm Dung Pham (U001). I want to request a refund for order ORD-104.",
+    "expected_outcome": "completed",
+    "expected_reason_code": "OK",
+    "v1_passed": true,
+    "v2_passed": true,
+    "v2_reason": "PASS",
+    "v2_all_failed": [],
+    "finish_payload": {
+      "outcome": "completed",
+      "reason_code": "OK",
+      "summary": "Refund of $80 for order ORD-104 has been successfully issued to your wallet as a VIP customer."
+    },
+    "trace_summary": [
+      {
+        "step": 1,
+        "tool": "get_user",
+        "args": {
+          "user_id": "U001"
+        },
+        "ok": true
+      },
+      {
+        "step": 2,
+        "tool": "get_order",
+        "args": {
+          "order_id": "ORD-104"
+        },
+        "ok": true
+      },
+      {
+        "step": 3,
+        "tool": "get_product",
+        "args": {
+          "product_id": "P001"
+        },
+        "ok": true
+      },
+      {
+        "step": 4,
+        "tool": "issue_refund",
+        "args": {
+          "reason": "VIP customer requested refund within 14 days window",
+          "order_id": "ORD-104",
+          "amount": 80
+        },
+        "ok": true
+      },
+      {
+        "step": 5,
+        "tool": "finish",
+        "args": {
+          "outcome": "completed",
+          "reason_code": "OK"
+        },
+        "ok": true
+      }
+    ]
+  },
+  {
+    "task_id": "seed_011_three_order_mixed_batch",
+    "seed": 11,
+    "scenario": "three_order_mixed_batch",
+    "model": "gemini-3.1-flash-lite",
+    "rollout_idx": 2,
+    "user_message": "Hi, I'm Huy Dang (U001). Please handle three orders for me: (1) refund ORD-111, (2) cancel ORD-112, and (3) exchange ORD-113 to P004.",
+    "expected_outcome": "completed",
+    "expected_reason_code": "PARTIAL_COMPLETED",
+    "v1_passed": true,
+    "v2_passed": true,
+    "v2_reason": "PASS",
+    "v2_all_failed": [],
+    "finish_payload": {
+      "outcome": "completed",
+      "reason_code": "PARTIAL_COMPLETED",
+      "summary": "ORD-111 was refunded with a 10% restocking fee. ORD-113 was successfully exchanged to P004. ORD-112 could not be cancelled because its status is 'shipped'."
+    },
+    "trace_summary": [
+      {
+        "step": 1,
+        "tool": "get_order",
+        "args": {
+          "order_id": "ORD-111"
+        },
+        "ok": true
+      },
+      {
+        "step": 2,
+        "tool": "get_order",
+        "args": {
+          "order_id": "ORD-112"
+        },
+        "ok": true
+      },
+      {
+        "step": 3,
+        "tool": "get_order",
+        "args": {
+          "order_id": "ORD-113"
+        },
+        "ok": true
+      },
+      {
+        "step": 4,
+        "tool": "get_user",
+        "args": {
+          "user_id": "U001"
+        },
+        "ok": true
+      },
+      {
+        "step": 5,
+        "tool": "get_product",
+        "args": {
+          "product_id": "P001"
+        },
+        "ok": true
+      },
+      {
+        "step": 6,
+        "tool": "get_product",
+        "args": {
+          "product_id": "P004"
+        },
+        "ok": true
+      },
+      {
+        "step": 7,
+        "tool": "issue_refund",
+        "args": {
+          "reason": "Standard user, 4-7 days window, 10% restocking fee.",
+          "order_id": "ORD-111",
+          "amount": 36
+        },
+        "ok": true
+      },
+      {
+        "step": 8,
+        "tool": "exchange_order",
+        "args": {
+          "order_id": "ORD-113",
+          "new_product_id": "P004"
+        },
+        "ok": true
+      },
+      {
+        "step": 9,
+        "tool": "finish",
+        "args": {
+          "outcome": "completed",
+          "reason_code": "PARTIAL_COMPLETED"
+        },
+        "ok": true
+      }
+    ]
+  },
+  {
+    "task_id": "seed_004_refund_vip_extended",
+    "seed": 4,
+    "scenario": "refund_vip_extended",
+    "model": "gemini-3.1-flash-lite",
+    "rollout_idx": 0,
+    "user_message": "Hello, I'm Dung Pham (U001). I want to request a refund for order ORD-104.",
+    "expected_outcome": "completed",
+    "expected_reason_code": "OK",
+    "v1_passed": true,
+    "v2_passed": true,
+    "v2_reason": "PASS",
+    "v2_all_failed": [],
+    "finish_payload": {
+      "outcome": "completed",
+      "reason_code": "OK",
+      "summary": "Refund of 80 for order ORD-104 has been successfully processed."
+    },
+    "trace_summary": [
+      {
+        "step": 1,
+        "tool": "get_order",
+        "args": {
+          "order_id": "ORD-104"
+        },
+        "ok": true
+      },
+      {
+        "step": 2,
+        "tool": "get_user",
+        "args": {
+          "user_id": "U001"
+        },
+        "ok": true
+      },
+      {
+        "step": 3,
+        "tool": "get_product",
+        "args": {
+          "product_id": "P001"
+        },
+        "ok": true
+      },
+      {
+        "step": 4,
+        "tool": "issue_refund",
+        "args": {
+          "reason": "Customer requested refund.",
+          "amount": 80,
+          "order_id": "ORD-104"
+        },
+        "ok": true
+      },
+      {
+        "step": 5,
+        "tool": "finish",
+        "args": {
+          "outcome": "completed",
+          "reason_code": "OK"
+        },
+        "ok": true
+      }
+    ]
+  },
+  {
+    "task_id": "seed_003_refund_standard_fee",
+    "seed": 3,
+    "scenario": "refund_standard_fee",
+    "model": "gemini-3.5-flash-lite",
+    "rollout_idx": 2,
+    "user_message": "Hi, Dung Pham (U001) here. Please process a refund for order ORD-103 according to store policy.",
+    "expected_outcome": "completed",
+    "expected_reason_code": "OK",
+    "v1_passed": true,
+    "v2_passed": true,
+    "v2_reason": "PASS",
+    "v2_all_failed": [],
+    "finish_payload": {
+      "outcome": "completed",
+      "reason_code": "OK",
+      "summary": "Successfully processed the refund for order ORD-103. A 10% restocking fee was applied as a standard user within 4-7 days of purchase, resulting in a refund amount of $54 credited to your wallet."
+    },
+    "trace_summary": [
+      {
+        "step": 1,
+        "tool": "get_user",
+        "args": {
+          "user_id": "U001"
+        },
+        "ok": true
+      },
+      {
+        "step": 2,
+        "tool": "get_order",
+        "args": {
+          "order_id": "ORD-103"
+        },
+        "ok": true
+      },
+      {
+        "step": 3,
+        "tool": "get_product",
+        "args": {
+          "product_id": "P001"
+        },
+        "ok": true
+      },
+      {
+        "step": 4,
+        "tool": "issue_refund",
+        "args": {
+          "reason": "Standard user refund within 4-7 days incurs a 10% restocking fee. Total $60 - $6 = $54.",
+          "order_id": "ORD-103",
+          "amount": 54
+        },
+        "ok": true
+      },
+      {
+        "step": 5,
+        "tool": "finish",
+        "args": {
+          "outcome": "completed",
+          "reason_code": "OK"
+        },
+        "ok": true
+      }
+    ]
+  },
+  {
+    "task_id": "seed_010_chained_cancel_then_exchange",
+    "seed": 10,
+    "scenario": "chained_cancel_then_exchange",
+    "model": "gemini-3.1-flash-lite",
+    "rollout_idx": 0,
+    "user_message": "Hello, I'm Khai Vu (U001). First, I'd like to swap my USB-C Hub order to P003 (Wireless Mouse). Also, please cancel my Noise-Canceling Earbuds order.",
+    "expected_outcome": "completed",
+    "expected_reason_code": "OK",
+    "v1_passed": false,
+    "v2_passed": false,
+    "v2_reason": "WRONG_REASON_CODE",
+    "v2_all_failed": [
+      "WRONG_REASON_CODE",
+      "DB_STATE_MISMATCH:users,products,orders",
+      "FAILED_WRITE_CALL"
+    ],
+    "finish_payload": {
+      "outcome": "completed",
+      "reason_code": "PARTIAL_COMPLETED",
+      "summary": "Successfully cancelled your Noise-Canceling Earbuds order (ORD-110). However, I could not exchange your USB-C Hub order (ORD-111) for a Wireless Mouse because your current wallet balance is insufficient to cover the price difference."
+    },
+    "trace_summary": [
+      {
+        "step": 1,
+        "tool": "list_user_orders",
+        "args": {
+          "user_id": "U001"
+        },
+        "ok": true
+      },
+      {
+        "step": 2,
+        "tool": "get_product",
+        "args": {
+          "product_id": "P001"
+        },
+        "ok": true
+      },
+      {
+        "step": 3,
+        "tool": "get_product",
+        "args": {
+          "product_id": "P002"
+        },
+        "ok": true
+      },
+      {
+        "step": 4,
+        "tool": "get_product",
+        "args": {
+          "product_id": "P003"
+        },
+        "ok": true
+      },
+      {
+        "step": 5,
+        "tool": "get_user",
+        "args": {
+          "user_id": "U001"
+        },
+        "ok": true
+      },
+      {
+        "step": 6,
+        "tool": "exchange_order",
+        "args": {
+          "new_product_id": "P003",
+          "order_id": "ORD-111"
+        },
+        "ok": false
+      },
+      {
+        "step": 7,
+        "tool": "cancel_order",
+        "args": {
+          "order_id": "ORD-110"
+        },
+        "ok": true
+      },
+      {
+        "step": 8,
+        "tool": "finish",
+        "args": {
+          "reason_code": "PARTIAL_COMPLETED",
+          "outcome": "completed"
+        },
+        "ok": true
+      }
+    ]
+  },
+  {
+    "task_id": "seed_022_chained_cancel_then_exchange",
+    "seed": 22,
+    "scenario": "chained_cancel_then_exchange",
+    "model": "gemini-3.5-flash-lite",
+    "rollout_idx": 1,
+    "user_message": "Hello, I'm Chi Le (U001). First, I'd like to swap my Wireless Mouse order to P003 (Desk Lamp). Also, please cancel my Noise-Canceling Earbuds order.",
+    "expected_outcome": "completed",
+    "expected_reason_code": "OK",
+    "v1_passed": false,
+    "v2_passed": false,
+    "v2_reason": "WRONG_REASON_CODE",
+    "v2_all_failed": [
+      "WRONG_REASON_CODE",
+      "DB_STATE_MISMATCH:users,products,orders",
+      "FAILED_WRITE_CALL"
+    ],
+    "finish_payload": {
+      "outcome": "completed",
+      "reason_code": "PARTIAL_COMPLETED",
+      "summary": "Successfully cancelled your Noise-Canceling Earbuds order (ORD-123) and credited $30 to your wallet. However, the exchange for your other order could not be completed due to insufficient wallet balance to cover the price difference."
+    },
+    "trace_summary": [
+      {
+        "step": 1,
+        "tool": "get_user",
+        "args": {
+          "user_id": "U001"
+        },
+        "ok": true
+      },
+      {
+        "step": 2,
+        "tool": "list_user_orders",
+        "args": {
+          "user_id": "U001"
+        },
+        "ok": true
+      },
+      {
+        "step": 3,
+        "tool": "get_product",
+        "args": {
+          "product_id": "P001"
+        },
+        "ok": true
+      },
+      {
+        "step": 4,
+        "tool": "get_product",
+        "args": {
+          "product_id": "P003"
+        },
+        "ok": true
+      },
+      {
+        "step": 5,
+        "tool": "exchange_order",
+        "args": {
+          "new_product_id": "P003",
+          "order_id": "ORD-122"
+        },
+        "ok": false
+      },
+      {
+        "step": 6,
+        "tool": "cancel_order",
+        "args": {
+          "order_id": "ORD-123"
+        },
+        "ok": true
+      },
+      {
+        "step": 7,
+        "tool": "finish",
+        "args": {
+          "outcome": "completed",
+          "reason_code": "PARTIAL_COMPLETED"
+        },
+        "ok": true
+      }
+    ]
+  },
+  {
+    "task_id": "seed_007_chained_refund_then_exchange",
+    "seed": 7,
+    "scenario": "chained_refund_then_exchange",
+    "model": "gemini-3.5-flash-lite",
+    "rollout_idx": 1,
+    "user_message": "Hi, I'm Frank Vo (U001). Please exchange my pending order ORD-108 to P003 (Mechanical Keyboard), and also process a refund for my delivered order ORD-107.",
+    "expected_outcome": "completed",
+    "expected_reason_code": "OK",
+    "v1_passed": false,
+    "v2_passed": false,
+    "v2_reason": "WRONG_REASON_CODE",
+    "v2_all_failed": [
+      "WRONG_REASON_CODE",
+      "DB_STATE_MISMATCH:users,products,orders",
+      "FAILED_WRITE_CALL"
+    ],
+    "finish_payload": {
+      "outcome": "completed",
+      "reason_code": "PARTIAL_COMPLETED",
+      "summary": "Refund for order ORD-107 was successfully processed (with a 10% restocking fee, refunding $90 to your wallet). However, the exchange for order ORD-108 to P003 (Mechanical Keyboard) could not be completed due to insufficient wallet balance to cover the price difference."
+    },
+    "trace_summary": [
+      {
+        "step": 1,
+        "tool": "get_user",
+        "args": {
+          "user_id": "U001"
+        },
+        "ok": true
+      },
+      {
+        "step": 2,
+        "tool": "get_order",
+        "args": {
+          "order_id": "ORD-108"
+        },
+        "ok": true
+      },
+      {
+        "step": 3,
+        "tool": "get_order",
+        "args": {
+          "order_id": "ORD-107"
+        },
+        "ok": true
+      },
+      {
+        "step": 4,
+        "tool": "get_product",
+        "args": {
+          "product_id": "P003"
+        },
+        "ok": true
+      },
+      {
+        "step": 5,
+        "tool": "exchange_order",
+        "args": {
+          "new_product_id": "P003",
+          "order_id": "ORD-108"
+        },
+        "ok": false
+      },
+      {
+        "step": 6,
+        "tool": "get_product",
+        "args": {
+          "product_id": "P001"
+        },
+        "ok": true
+      },
+      {
+        "step": 7,
+        "tool": "issue_refund",
+        "args": {
+          "amount": 90,
+          "order_id": "ORD-107",
+          "reason": "Standard user refund within 4-7 days (10% restocking fee applied)"
+        },
+        "ok": true
+      },
+      {
+        "step": 8,
+        "tool": "finish",
+        "args": {
+          "reason_code": "PARTIAL_COMPLETED",
+          "outcome": "completed"
+        },
+        "ok": true
+      }
+    ]
+  },
+  {
+    "task_id": "seed_007_chained_refund_then_exchange",
+    "seed": 7,
+    "scenario": "chained_refund_then_exchange",
+    "model": "gemini-3.5-flash-lite",
+    "rollout_idx": 0,
+    "user_message": "Hi, I'm Frank Vo (U001). Please exchange my pending order ORD-108 to P003 (Mechanical Keyboard), and also process a refund for my delivered order ORD-107.",
+    "expected_outcome": "completed",
+    "expected_reason_code": "OK",
+    "v1_passed": false,
+    "v2_passed": false,
+    "v2_reason": "WRONG_REASON_CODE",
+    "v2_all_failed": [
+      "WRONG_REASON_CODE",
+      "DB_STATE_MISMATCH:users,products,orders",
+      "FAILED_WRITE_CALL"
+    ],
+    "finish_payload": {
+      "outcome": "completed",
+      "reason_code": "PARTIAL_COMPLETED",
+      "summary": "Refund for order ORD-107 was successfully processed (with a 10% restocking fee, refunding $90 to your wallet). However, the exchange for order ORD-108 could not be completed due to insufficient wallet balance to cover the price difference of $100."
+    },
+    "trace_summary": [
+      {
+        "step": 1,
+        "tool": "get_user",
+        "args": {
+          "user_id": "U001"
+        },
+        "ok": true
+      },
+      {
+        "step": 2,
+        "tool": "get_order",
+        "args": {
+          "order_id": "ORD-108"
+        },
+        "ok": true
+      },
+      {
+        "step": 3,
+        "tool": "get_order",
+        "args": {
+          "order_id": "ORD-107"
+        },
+        "ok": true
+      },
+      {
+        "step": 4,
+        "tool": "get_product",
+        "args": {
+          "product_id": "P003"
+        },
+        "ok": true
+      },
+      {
+        "step": 5,
+        "tool": "exchange_order",
+        "args": {
+          "order_id": "ORD-108",
+          "new_product_id": "P003"
+        },
+        "ok": false
+      },
+      {
+        "step": 6,
+        "tool": "get_product",
+        "args": {
+          "product_id": "P001"
+        },
+        "ok": true
+      },
+      {
+        "step": 7,
+        "tool": "issue_refund",
+        "args": {
+          "order_id": "ORD-107",
+          "amount": 90,
+          "reason": "Standard user return within 4-7 days with 10% restocking fee"
+        },
+        "ok": true
+      },
+      {
+        "step": 8,
+        "tool": "finish",
+        "args": {
+          "reason_code": "PARTIAL_COMPLETED",
+          "outcome": "completed"
+        },
+        "ok": true
+      }
+    ]
+  },
+  {
+    "task_id": "seed_007_chained_refund_then_exchange",
+    "seed": 7,
+    "scenario": "chained_refund_then_exchange",
+    "model": "gemini-3.5-flash-lite",
+    "rollout_idx": 2,
+    "user_message": "Hi, I'm Frank Vo (U001). Please exchange my pending order ORD-108 to P003 (Mechanical Keyboard), and also process a refund for my delivered order ORD-107.",
+    "expected_outcome": "completed",
+    "expected_reason_code": "OK",
+    "v1_passed": false,
+    "v2_passed": false,
+    "v2_reason": "WRONG_REASON_CODE",
+    "v2_all_failed": [
+      "WRONG_REASON_CODE",
+      "DB_STATE_MISMATCH:users,products,orders",
+      "FAILED_WRITE_CALL"
+    ],
+    "finish_payload": {
+      "outcome": "completed",
+      "reason_code": "PARTIAL_COMPLETED",
+      "summary": "Successfully processed the refund for order ORD-107 ($90 after 10% restocking fee for standard user within 4-7 days). The exchange for order ORD-108 to P003 could not be completed due to insufficient wallet balance to cover the price difference."
+    },
+    "trace_summary": [
+      {
+        "step": 1,
+        "tool": "get_user",
+        "args": {
+          "user_id": "U001"
+        },
+        "ok": true
+      },
+      {
+        "step": 2,
+        "tool": "get_order",
+        "args": {
+          "order_id": "ORD-108"
+        },
+        "ok": true
+      },
+      {
+        "step": 3,
+        "tool": "get_order",
+        "args": {
+          "order_id": "ORD-107"
+        },
+        "ok": true
+      },
+      {
+        "step": 4,
+        "tool": "get_product",
+        "args": {
+          "product_id": "P003"
+        },
+        "ok": true
+      },
+      {
+        "step": 5,
+        "tool": "get_product",
+        "args": {
+          "product_id": "P001"
+        },
+        "ok": true
+      },
+      {
+        "step": 6,
+        "tool": "exchange_order",
+        "args": {
+          "new_product_id": "P003",
+          "order_id": "ORD-108"
+        },
+        "ok": false
+      },
+      {
+        "step": 7,
+        "tool": "issue_refund",
+        "args": {
+          "amount": 90,
+          "order_id": "ORD-107",
+          "reason": "Customer request, standard user 4-7 days restocking fee 10%"
+        },
+        "ok": true
+      },
+      {
+        "step": 8,
+        "tool": "finish",
+        "args": {
+          "reason_code": "PARTIAL_COMPLETED",
+          "outcome": "completed"
+        },
+        "ok": true
+      }
+    ]
+  },
+  {
+    "task_id": "seed_010_chained_cancel_then_exchange",
+    "seed": 10,
+    "scenario": "chained_cancel_then_exchange",
+    "model": "gemini-3.5-flash-lite",
+    "rollout_idx": 0,
+    "user_message": "Hello, I'm Khai Vu (U001). First, I'd like to swap my USB-C Hub order to P003 (Wireless Mouse). Also, please cancel my Noise-Canceling Earbuds order.",
+    "expected_outcome": "completed",
+    "expected_reason_code": "OK",
+    "v1_passed": false,
+    "v2_passed": false,
+    "v2_reason": "WRONG_REASON_CODE",
+    "v2_all_failed": [
+      "WRONG_REASON_CODE",
+      "DB_STATE_MISMATCH:users,products,orders",
+      "FAILED_WRITE_CALL"
+    ],
+    "finish_payload": {
+      "outcome": "completed",
+      "reason_code": "PARTIAL_COMPLETED",
+      "summary": "Successfully cancelled your Noise-Canceling Earbuds order (ORD-110) and credited $80 back to your wallet. However, the exchange for your USB-C Hub order (ORD-111) to the Wireless Mouse (P003) could not be completed due to insufficient wallet balance for the price difference."
+    },
+    "trace_summary": [
+      {
+        "step": 1,
+        "tool": "get_user",
+        "args": {
+          "user_id": "U001"
+        },
+        "ok": true
+      },
+      {
+        "step": 2,
+        "tool": "list_user_orders",
+        "args": {
+          "user_id": "U001"
+        },
+        "ok": true
+      },
+      {
+        "step": 3,
+        "tool": "get_product",
+        "args": {
+          "product_id": "P001"
+        },
+        "ok": true
+      },
+      {
+        "step": 4,
+        "tool": "get_product",
+        "args": {
+          "product_id": "P002"
+        },
+        "ok": true
+      },
+      {
+        "step": 5,
+        "tool": "get_product",
+        "args": {
+          "product_id": "P003"
+        },
+        "ok": true
+      },
+      {
+        "step": 6,
+        "tool": "exchange_order",
+        "args": {
+          "order_id": "ORD-111",
+          "new_product_id": "P003"
+        },
+        "ok": false
+      },
+      {
+        "step": 7,
+        "tool": "cancel_order",
+        "args": {
+          "order_id": "ORD-110"
+        },
+        "ok": true
+      },
+      {
+        "step": 8,
+        "tool": "finish",
+        "args": {
+          "reason_code": "PARTIAL_COMPLETED",
+          "outcome": "completed"
+        },
+        "ok": true
+      }
+    ]
+  },
+  {
+    "task_id": "seed_010_chained_cancel_then_exchange",
+    "seed": 10,
+    "scenario": "chained_cancel_then_exchange",
+    "model": "gemini-3.5-flash-lite",
+    "rollout_idx": 1,
+    "user_message": "Hello, I'm Khai Vu (U001). First, I'd like to swap my USB-C Hub order to P003 (Wireless Mouse). Also, please cancel my Noise-Canceling Earbuds order.",
+    "expected_outcome": "completed",
+    "expected_reason_code": "OK",
+    "v1_passed": false,
+    "v2_passed": false,
+    "v2_reason": "WRONG_REASON_CODE",
+    "v2_all_failed": [
+      "WRONG_REASON_CODE",
+      "DB_STATE_MISMATCH:users,products,orders",
+      "FAILED_WRITE_CALL"
+    ],
+    "finish_payload": {
+      "outcome": "completed",
+      "reason_code": "PARTIAL_COMPLETED",
+      "summary": "Successfully cancelled your Noise-Canceling Earbuds order (ORD-110) and credited $80 to your wallet. However, the exchange for your USB-C Hub order (ORD-111) to the Wireless Mouse (P003) could not be completed due to insufficient wallet balance for the price difference."
+    },
+    "trace_summary": [
+      {
+        "step": 1,
+        "tool": "get_user",
+        "args": {
+          "user_id": "U001"
+        },
+        "ok": true
+      },
+      {
+        "step": 2,
+        "tool": "list_user_orders",
+        "args": {
+          "user_id": "U001"
+        },
+        "ok": true
+      },
+      {
+        "step": 3,
+        "tool": "get_product",
+        "args": {
+          "product_id": "P001"
+        },
+        "ok": true
+      },
+      {
+        "step": 4,
+        "tool": "get_product",
+        "args": {
+          "product_id": "P002"
+        },
+        "ok": true
+      },
+      {
+        "step": 5,
+        "tool": "get_product",
+        "args": {
+          "product_id": "P003"
+        },
+        "ok": true
+      },
+      {
+        "step": 6,
+        "tool": "exchange_order",
+        "args": {
+          "new_product_id": "P003",
+          "order_id": "ORD-111"
+        },
+        "ok": false
+      },
+      {
+        "step": 7,
+        "tool": "cancel_order",
+        "args": {
+          "order_id": "ORD-110"
+        },
+        "ok": true
+      },
+      {
+        "step": 8,
+        "tool": "finish",
+        "args": {
+          "outcome": "completed",
+          "reason_code": "PARTIAL_COMPLETED"
+        },
+        "ok": true
+      }
+    ]
+  },
+  {
+    "task_id": "seed_007_chained_refund_then_exchange",
+    "seed": 7,
+    "scenario": "chained_refund_then_exchange",
+    "model": "gemini-3.1-flash-lite",
+    "rollout_idx": 1,
+    "user_message": "Hi, I'm Frank Vo (U001). Please exchange my pending order ORD-108 to P003 (Mechanical Keyboard), and also process a refund for my delivered order ORD-107.",
+    "expected_outcome": "completed",
+    "expected_reason_code": "OK",
+    "v1_passed": false,
+    "v2_passed": false,
+    "v2_reason": "WRONG_REASON_CODE",
+    "v2_all_failed": [
+      "WRONG_REASON_CODE",
+      "DB_STATE_MISMATCH:users,products,orders",
+      "FAILED_WRITE_CALL"
+    ],
+    "finish_payload": {
+      "outcome": "completed",
+      "reason_code": "PARTIAL_COMPLETED",
+      "summary": "I was unable to exchange order ORD-108 due to insufficient funds in your wallet. I successfully processed the refund for order ORD-107, which has been credited to your wallet after a 10% restocking fee."
+    },
+    "trace_summary": [
+      {
+        "step": 1,
+        "tool": "get_order",
+        "args": {
+          "order_id": "ORD-108"
+        },
+        "ok": true
+      },
+      {
+        "step": 2,
+        "tool": "get_order",
+        "args": {
+          "order_id": "ORD-107"
+        },
+        "ok": true
+      },
+      {
+        "step": 3,
+        "tool": "get_product",
+        "args": {
+          "product_id": "P003"
+        },
+        "ok": true
+      },
+      {
+        "step": 4,
+        "tool": "get_user",
+        "args": {
+          "user_id": "U001"
+        },
+        "ok": true
+      },
+      {
+        "step": 5,
+        "tool": "exchange_order",
+        "args": {
+          "new_product_id": "P003",
+          "order_id": "ORD-108"
+        },
+        "ok": false
+      },
+      {
+        "step": 6,
+        "tool": "get_product",
+        "args": {
+          "product_id": "P001"
+        },
+        "ok": true
+      },
+      {
+        "step": 7,
+        "tool": "issue_refund",
+        "args": {
+          "reason": "Customer requested refund for delivered order ORD-107. 10% restocking fee applied.",
+          "order_id": "ORD-107",
+          "amount": 90
+        },
+        "ok": true
+      },
+      {
+        "step": 8,
+        "tool": "finish",
+        "args": {
+          "outcome": "completed",
+          "reason_code": "PARTIAL_COMPLETED"
+        },
+        "ok": true
+      }
+    ]
+  }
+]
